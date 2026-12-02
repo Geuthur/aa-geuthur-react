@@ -17,6 +17,10 @@ Section Order:
 
 - stylelint pre-commit hook works with stylelint 18 without `node_modules` in the repository
 
+### Changed
+
+- CI: checks run only on pull requests and pushes to `master`
+
 ## [1.8.0] - 2026-11-21
 
 ### Changed
