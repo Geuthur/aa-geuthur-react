@@ -13,6 +13,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Added
+
+- `useIsAdmin()` hook: `is_admin` of the `user/` endpoint, `false` while loading, for the admin-only actions of the apps
+
 ### Fixed
 
 - stylelint pre-commit hook works with stylelint 18 without `node_modules` in the repository
