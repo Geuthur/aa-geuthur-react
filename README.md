@@ -223,10 +223,9 @@ Card header with a title (`name`) and buttons or badges as `children`.
 
 ## Utils<a name="utils"></a>
 
-- `format`: `formatDate`, `formatRelativeTime`, `formatEta`, `formatNumber`, `formatCompactNumber`, `formatIsk` (locale from i18next, `en` fallback).
-- `eveOnline`: `shipImageUrl`, `characterImageUrl`, `corporationImageUrl`, `allianceImageUrl`, `itemImageUrl`, `getSecColor`, `formatEveTime`, `zKillboardLink`, `renderCharacterPortrait`.
-- `bootsTrap`: `renderTooltip(message, children)`, `toolTipContainer(message)`.
-- `general`: `renderLink`, `renderShipImage`, `renderHtml`.
+- `format`: `formatDate`, `formatRelativeTime`, `formatNumber`, `formatCompactNumber`, `formatIsk` (locale from i18next, `en` fallback).
+- `eveOnline`: `shipImageUrl`, `characterImageUrl`, `corporationImageUrl`, `allianceImageUrl`, `itemImageUrl`, `getSecColor`, `formatEveTime`.
+- `bootsTrap`: `renderTooltip(message, children)`.
 
 ## Types of the API contract<a name="types-of-the-api-contract"></a>
 

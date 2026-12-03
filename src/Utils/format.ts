@@ -76,31 +76,6 @@ export function formatRelativeTime(value?: string | Date | null): string {
 }
 
 /**
- * Formats an ETA date: returns doneLabel (e.g. "Done") if the date has passed,
- * otherwise formats the relative time until that date (e.g. "in 15 Minuten").
- *
- * @param value The date string, timestamp or Date object
- * @param doneLabel The label to return when the ETA has already passed (default: "Done")
- * @returns Formatted ETA string or "N/A" if value is missing/invalid
- */
-export function formatEta(value?: string | Date | null, doneLabel = "Done"): string {
-  if (!value) {
-    return "N/A";
-  }
-
-  const date = value instanceof Date ? value : new Date(value);
-  if (isNaN(date.getTime())) {
-    return "N/A";
-  }
-
-  if (date.getTime() <= Date.now()) {
-    return doneLabel;
-  }
-
-  return formatRelativeTime(date);
-}
-
-/**
  * Helper function for locale aware number formatting
  * @param value The number to format
  * @param locale Optional locale string (defaults to the current i18n language)
