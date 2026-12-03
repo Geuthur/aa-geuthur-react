@@ -1,21 +1,8 @@
 // React
-import type { ComponentProps, ReactElement } from "react";
+import type { ComponentProps } from "react";
 
 // Third Party
 import { OverlayTrigger, Tooltip } from "react-bootstrap";
-
-/**
- * Tooltip notification component
- * @param message The message to display inside the tooltip
- * @returns A React element representing the tooltip container
- */
-export function toolTipContainer(message: string): ReactElement {
-  return (
-    <div className="aa-tooltip-container">
-      <span>{message}</span>
-    </div>
-  );
-}
 
 /**
  * Helper function for rendering tooltips

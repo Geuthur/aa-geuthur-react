@@ -5,7 +5,6 @@ import { describe, expect, it } from 'vitest';
 import {
     formatCompactNumber,
     formatDate,
-    formatEta,
     formatIsk,
     formatNumber,
     formatRelativeTime,
@@ -66,26 +65,6 @@ describe('format utils', () => {
         });
     });
 
-
-    describe('formatEta', () => {
-        it('returns "N/A" for missing or invalid dates', () => {
-            expect(formatEta(null)).toBe('N/A');
-            expect(formatEta('not-a-date')).toBe('N/A');
-        });
-
-        it('returns doneLabel when the ETA date is in the past', () => {
-            const pastDate = new Date(Date.now() - 10000);
-            expect(formatEta(pastDate, 'Done')).toBe('Done');
-            expect(formatEta(pastDate, 'Fertig')).toBe('Fertig');
-        });
-
-        it('returns relative time when the ETA date is in the future', () => {
-            const futureDate = new Date(Date.now() + 60 * 60 * 1000);
-            const formatted = formatEta(futureDate, 'Done');
-            expect(formatted).not.toBe('Done');
-            expect(formatted).not.toBe('N/A');
-        });
-    });
 
     describe('formatNumber', () => {
         it('formats a number with default locale', () => {

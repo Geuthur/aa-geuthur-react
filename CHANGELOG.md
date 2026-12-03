@@ -13,6 +13,11 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Removed
+
+- **Breaking:** helpers that only one app used, they now live in that app: `renderLink`, `renderShipImage`, `renderCharacterPortrait`, `zKillboardLink` (aa-killstats), `formatEta`, `renderHtml` (aa-beltradar), and `toolTipContainer` with its `.aa-tooltip-container` styles (only the style guide of aa-example)
+- **Breaking:** `SecurityBadge`, no app used it
+
 ### Fixed
 
 - stylelint pre-commit hook works with stylelint 18 without `node_modules` in the repository

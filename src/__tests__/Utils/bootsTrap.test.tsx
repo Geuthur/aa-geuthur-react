@@ -4,24 +4,11 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
 // AA Geuthur React
-import { renderTooltip, toolTipContainer } from '@/Utils/bootsTrap';
+import { renderTooltip } from '@/Utils/bootsTrap';
 
 
 
 describe('bootsTrap utils', () => {
-    describe('toolTipContainer', () => {
-        it('should render toast notice text correctly', () => {
-            // Test Data
-            const message = 'Test notification message';
-
-            // Test Action
-            render(toolTipContainer(message));
-
-            // Expected Result
-            expect(screen.getByText(message)).toBeDefined();
-        });
-    });
-
     describe('renderTooltip', () => {
         it('should render trigger child element and display tooltip on hover', async () => {
             // Test Data
