@@ -13,11 +13,7 @@ Section Order:
 
 <!-- Your changes go here -->
 
-### Removed
-
-- **Breaking:** helpers that only one app used, they now live in that app: `renderLink`, `renderShipImage`, `renderCharacterPortrait`, `zKillboardLink` (aa-killstats), `formatEta`, `renderHtml` (aa-beltradar), and `toolTipContainer` with its `.aa-tooltip-container` styles (only the style guide of aa-example)
-- **Breaking:** `SecurityBadge`, no app used it
-- **Breaking:** `modals` of `MenuSchema` with the type parameter of `MenuSchema`, `useMenu` and `loadMenu`, and `MenuModals`; no app sends or reads menu modals any more
+## [2.0.0] - 2026-12-03
 
 ### Fixed
 
@@ -26,6 +22,14 @@ Section Order:
 ### Changed
 
 - CI: checks run only on pull requests and pushes to `master`
+- Translations: German and Slovak updated in Weblate
+- Dependencies: npm updates (dependency group, `cross-spawn` 7.1.2)
+
+### Removed
+
+- **Breaking:** helpers that only one app used, they now live in that app: `renderLink`, `renderShipImage`, `renderCharacterPortrait`, `zKillboardLink` (aa-killstats), `formatEta`, `renderHtml` (aa-beltradar), and `toolTipContainer` with its `.aa-tooltip-container` styles (only the style guide of aa-example)
+- **Breaking:** `SecurityBadge`, no app used it
+- **Breaking:** `modals` of `MenuSchema` with the type parameter of `MenuSchema`, `useMenu` and `loadMenu`, and `MenuModals`; no app sends or reads menu modals any more
 
 ## [1.8.0] - 2026-11-21
 
@@ -160,4 +164,5 @@ Section Order:
 [1.6.0]: https://github.com/Geuthur/aa-geuthur-react/compare/v1.5.0...v1.6.0 "v1.6.0"
 [1.7.0]: https://github.com/Geuthur/aa-geuthur-react/compare/v1.6.0...v1.7.0 "v1.7.0"
 [1.8.0]: https://github.com/Geuthur/aa-geuthur-react/compare/v1.7.0...v1.8.0 "v1.8.0"
-[in development]: https://github.com/Geuthur/aa-geuthur-react/compare/v1.8.0...HEAD "In Development"
+[2.0.0]: https://github.com/Geuthur/aa-geuthur-react/compare/v1.8.0...v2.0.0 "v2.0.0"
+[in development]: https://github.com/Geuthur/aa-geuthur-react/compare/v2.0.0...HEAD "In Development"
