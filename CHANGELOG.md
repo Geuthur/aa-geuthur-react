@@ -17,6 +17,7 @@ Section Order:
 
 - **Breaking:** helpers that only one app used, they now live in that app: `renderLink`, `renderShipImage`, `renderCharacterPortrait`, `zKillboardLink` (aa-killstats), `formatEta`, `renderHtml` (aa-beltradar), and `toolTipContainer` with its `.aa-tooltip-container` styles (only the style guide of aa-example)
 - **Breaking:** `SecurityBadge`, no app used it
+- **Breaking:** `modals` of `MenuSchema` with the type parameter of `MenuSchema`, `useMenu` and `loadMenu`, and `MenuModals`; no app sends or reads menu modals any more
 
 ### Fixed
 
