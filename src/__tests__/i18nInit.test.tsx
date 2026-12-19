@@ -82,7 +82,10 @@ describe("initI18n", () => {
       nsSeparator: false,
       interpolation: { escapeValue: false },
       react: { useSuspense: false },
-      backend: { loadPath: "/static/example/i18n/{{lng}}/{{ns}}.json" },
+      backend: {
+        loadPath: "/static/example/i18n/{{lng}}/{{ns}}.json",
+        requestOptions: { mode: "cors", credentials: "same-origin", cache: "no-cache" },
+      },
     });
   });
 
@@ -98,6 +101,20 @@ describe("initI18n", () => {
     expect(urls).toEqual(["/static/example/i18n/de/translation.json", "/static/example/i18n/en/translation.json"]);
     expect(i18n.language).toBe("de");
     expect(i18n.t("Settings")).toBe("Einstellungen");
+  });
+
+  it("should make the browser revalidate the language files", async () => {
+    // Test Data
+    addRoot("aa-example-root", "de");
+
+    // Test Action
+    await initI18n("example", "aa-example-root");
+
+    // Expected Result
+    expect(fetchMock).toHaveBeenCalled();
+    for (const [, options] of fetchMock.mock.calls as unknown as [string, RequestInit][]) {
+      expect(options).toMatchObject({ cache: "no-cache", credentials: "same-origin" });
+    }
   });
 
   it("should use English without a lang attribute", async () => {
