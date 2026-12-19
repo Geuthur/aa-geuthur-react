@@ -19,6 +19,7 @@ Section Order:
 
 ### Fixed
 
+- `initI18n`: the browser revalidates the language files on every load (`cache: "no-cache"`), so new texts show after an app update without a hard reload
 - Security (dev only): `i18next-scanner` uses the app's i18next through `overrides` instead of its bundled i18next 23 (GHSA-6jcc-5g8w-32mx); new plural keys get `_one`/`_other` instead of `_plural`; minimatch 11.0.10 (GHSA-3924-r96c-gp9w)
 
 ## [2.0.0] - 2026-12-03
