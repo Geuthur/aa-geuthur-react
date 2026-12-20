@@ -13,6 +13,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [2.1.0] - 2026-12-20
+
 ### Added
 
 - `aa-geuthur-react/buttons.css`: shared button styles with a contrast of at least 4.5:1, imported by the app after `styles.css`
@@ -190,4 +192,5 @@ Section Order:
 [1.8.0]: https://github.com/Geuthur/aa-geuthur-react/compare/v1.7.0...v1.8.0 "v1.8.0"
 [2.0.0]: https://github.com/Geuthur/aa-geuthur-react/compare/v1.8.0...v2.0.0 "v2.0.0"
 [2.0.1]: https://github.com/Geuthur/aa-geuthur-react/compare/v2.0.0...v2.0.1 "v2.0.1"
-[in development]: https://github.com/Geuthur/aa-geuthur-react/compare/v2.0.1...HEAD "In Development"
+[2.1.0]: https://github.com/Geuthur/aa-geuthur-react/compare/v2.0.1...v2.1.0 "v2.1.0"
+[in development]: https://github.com/Geuthur/aa-geuthur-react/compare/v2.1.0...HEAD "In Development"
