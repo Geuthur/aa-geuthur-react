@@ -95,6 +95,49 @@ describe("BaseTable", () => {
     expect(cellsDesc[0]).toHaveTextContent("Charlie");
   });
 
+  it("test_sort_should_work_with_the_keyboard_and_report_the_direction", async () => {
+    // Test Data
+    const user = userEvent.setup();
+    renderTable();
+    const heading = screen.getByRole("columnheader", { name: "Name" });
+    expect(heading).toHaveAttribute("aria-sort", "none");
+
+    // Test Action: Focus the heading button and press Enter
+    screen.getByRole("button", { name: "Name" }).focus();
+    await user.keyboard("{Enter}");
+
+    // Expected Result
+    expect(heading).toHaveAttribute("aria-sort", "ascending");
+    expect(screen.getAllByRole("cell")[0]).toHaveTextContent("Alice");
+
+    // Test Action: Press Space
+    await user.keyboard(" ");
+
+    // Expected Result
+    expect(heading).toHaveAttribute("aria-sort", "descending");
+    expect(screen.getAllByRole("cell")[0]).toHaveTextContent("Charlie");
+  });
+
+  it("test_sort_should_not_offer_a_button_for_a_column_without_sorting", () => {
+    // Test Data & Test Action
+    renderTable({ columns: [columnHelper.accessor("name", { header: "Name", enableSorting: false })] });
+
+    // Expected Result
+    expect(screen.getByRole("columnheader", { name: "Name" })).not.toHaveAttribute("aria-sort");
+    expect(screen.queryByRole("button", { name: "Name" })).not.toBeInTheDocument();
+  });
+
+  it("test_pages_should_only_offer_the_export_as_button", () => {
+    // Test Data & Test Action
+    renderTable();
+
+    // Expected Result
+    expect(screen.getByText("Page 1 of 1")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Page 1 of 1/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /Data Loaded/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Export Table to CSV" })).toBeInTheDocument();
+  });
+
   it("test_filter_should_render_filter_inputs_when_enabled", () => {
     // Test Data & Test Action
     const { container } = renderTable({ enableFilters: true });

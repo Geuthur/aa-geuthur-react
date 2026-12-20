@@ -31,12 +31,22 @@ function BaseHeader<TData extends RowData>({ table, enableFilters = true }: Tabl
                 const isSorted = header.column.getIsSorted();
                 const meta = header.column.columnDef.meta as { align?: string } | undefined;
                 const isRight = meta?.align === "right";
+                const label = flexRender(header.column.columnDef.header, header.getContext());
 
                 return (
                   <th
                     key={header.id}
                     colSpan={header.colSpan}
                     onClick={canSort ? header.column.getToggleSortingHandler() : undefined}
+                    aria-sort={
+                      !canSort
+                        ? undefined
+                        : isSorted === "asc"
+                          ? "ascending"
+                          : isSorted === "desc"
+                            ? "descending"
+                            : "none"
+                    }
                     className={`aa-table-heading-cell ${canSort ? "aa-table-sortable user-select-none" : ""} ${
                       isRight ? "text-end" : ""
                     }`}
@@ -47,9 +57,10 @@ function BaseHeader<TData extends RowData>({ table, enableFilters = true }: Tabl
                           isRight ? "justify-content-end text-end" : ""
                         }`}
                       >
-                        {flexRender(header.column.columnDef.header, header.getContext())}
-                        {canSort && (
-                          <span>
+                        {canSort ? (
+                          // Enter and Space click the button, the click bubbles to the heading cell
+                          <button type="button" className="aa-table-sort-button">
+                            {label}
                             {isSorted === "asc" ? (
                               <ChevronUp className="aa-table-sort-icon aa-table-sort-icon-active" />
                             ) : isSorted === "desc" ? (
@@ -57,7 +68,9 @@ function BaseHeader<TData extends RowData>({ table, enableFilters = true }: Tabl
                             ) : (
                               <ArrowUpDown className="aa-table-sort-icon" />
                             )}
-                          </span>
+                          </button>
+                        ) : (
+                          label
                         )}
                       </div>
                     )}
