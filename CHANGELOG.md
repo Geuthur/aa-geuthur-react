@@ -13,6 +13,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [2.0.1] - 2026-12-19
+
 ### Added
 
 - Test: the English translation template must not contain `_plural` keys or a plain key next to its `_one`/`_other` forms (Weblate reports them as duplicate strings)
@@ -174,4 +176,5 @@ Section Order:
 [1.7.0]: https://github.com/Geuthur/aa-geuthur-react/compare/v1.6.0...v1.7.0 "v1.7.0"
 [1.8.0]: https://github.com/Geuthur/aa-geuthur-react/compare/v1.7.0...v1.8.0 "v1.8.0"
 [2.0.0]: https://github.com/Geuthur/aa-geuthur-react/compare/v1.8.0...v2.0.0 "v2.0.0"
-[in development]: https://github.com/Geuthur/aa-geuthur-react/compare/v2.0.0...HEAD "In Development"
+[2.0.1]: https://github.com/Geuthur/aa-geuthur-react/compare/v2.0.0...v2.0.1 "v2.0.1"
+[in development]: https://github.com/Geuthur/aa-geuthur-react/compare/v2.0.1...HEAD "In Development"
