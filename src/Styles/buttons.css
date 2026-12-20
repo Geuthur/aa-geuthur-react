@@ -1,0 +1,87 @@
+/* ═══ Buttons ═══════════════════════════════════════════════════════════════ */
+
+/*
+ * Opt-in: an app imports "aa-geuthur-react/buttons.css" after "aa-geuthur-react/styles.css".
+ * It is not part of styles.css, because some apps keep the plain Bootstrap buttons.
+ * Every text reaches a contrast of at least 4.5:1 in the light and the dark themes.
+ */
+
+.aa-react .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: var(--aa-font-size-sm);
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.aa-react .btn-sm,
+.aa-react .btn-group-sm > .btn {
+    padding: 4px 10px;
+    font-size: var(--aa-font-size-xs);
+}
+
+.aa-react .btn-primary {
+    background-color: var(--aa-color-blue);
+    color: var(--aa-color-white);
+}
+
+.aa-react .btn-primary:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--aa-color-blue) 85%, var(--aa-color-black)) !important;
+    color: var(--aa-color-white) !important;
+    border-color: var(--aa-color-blue-light) !important;
+}
+
+.aa-react .btn-secondary {
+    background-color: var(--aa-color-grey);
+    color: var(--aa-color-white-light);
+    border-color: var(--aa-border-light);
+}
+
+.aa-react .btn-secondary:hover:not(:disabled) {
+    background-color: var(--aa-color-grey-light) !important;
+    color: var(--aa-text-title) !important;
+    border-color: var(--aa-color-grey-light) !important;
+}
+
+.aa-react .btn-success {
+    background-color: var(--aa-bg-emerald);
+    color: color-mix(in srgb, var(--aa-color-emerald-light) 70%, var(--aa-color-white));
+    border-color: var(--aa-color-emerald);
+}
+
+.aa-react .btn-success:hover:not(:disabled) {
+    background-color: var(--aa-color-emerald) !important;
+    color: var(--aa-color-black) !important;
+    border-color: var(--aa-color-emerald) !important;
+}
+
+.aa-react .btn-warning {
+    background-color: var(--aa-bg-amber);
+    color: var(--aa-color-amber-light);
+    border-color: var(--aa-border-amber);
+}
+
+.aa-react .btn-warning:hover:not(:disabled) {
+    background-color: var(--aa-color-amber) !important;
+    color: var(--aa-color-black) !important;
+    border-color: var(--aa-color-amber) !important;
+}
+
+.aa-react .btn-danger {
+    background-color: var(--aa-bg-rose);
+    color: var(--aa-color-rose-light);
+    border-color: var(--aa-border-rose);
+}
+
+.aa-react .btn-danger:hover:not(:disabled) {
+    background-color: var(--aa-color-red) !important;
+    color: var(--aa-color-white) !important;
+    border-color: var(--aa-color-red) !important;
+}

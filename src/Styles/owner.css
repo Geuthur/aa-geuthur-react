@@ -202,3 +202,16 @@
     width: 48px;
     height: 48px;
 }
+
+/* ═══ Reduced motion ════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+    .aa-owner-card-token-error,
+    .aa-owner-card-error {
+        animation: none;
+    }
+
+    .aa-owner-card:hover {
+        transform: none;
+    }
+}

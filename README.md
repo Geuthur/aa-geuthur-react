@@ -92,7 +92,15 @@ import "aa-geuthur-react/styles.css";
 import "@/Styles/index.css";
 ```
 
-The stylesheet also holds the shared design tokens (`--aa-*`, `--font-hud`, `--font-mono`) for the dark default and the light and dark themes (`data-theme="flatly"`/`"darkly"`, `data-bs-theme="light"`/`"dark"`), the classes of the status indicator (`aa-status-*`) and the keyframes `aa-pending-ping`, `aa-pending-glow` and `aa-danger-glow`. The token selectors are wrapped in `:where()` and have no specificity, so any `:root` or `html[data-theme=…]` rule of the app overrides a value:
+The button styles are a separate stylesheet, because not every app uses them. Import it after `styles.css`. Inside `.aa-react` it sets the shape of every `.btn` and the colors of `.btn-primary`, `.btn-secondary`, `.btn-success`, `.btn-warning` and `.btn-danger`:
+
+```ts
+import "aa-geuthur-react/styles.css";
+import "aa-geuthur-react/buttons.css";
+import "@/Styles/index.css";
+```
+
+`styles.css` also holds the shared design tokens (`--aa-*`, `--font-hud`, `--font-mono`) for the dark default and the light and dark themes (`data-theme="flatly"`/`"darkly"`, `data-bs-theme="light"`/`"dark"`), the classes of the status indicator (`aa-status-*`) and the keyframes `aa-pending-ping`, `aa-pending-glow` and `aa-danger-glow`. The token selectors are wrapped in `:where()` and have no specificity, so any `:root` or `html[data-theme=…]` rule of the app overrides a value:
 
 ```css
 @import url("aa-geuthur-react/styles.css");

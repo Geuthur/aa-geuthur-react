@@ -13,6 +13,19 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Added
+
+- `aa-geuthur-react/buttons.css`: shared button styles with a contrast of at least 4.5:1, imported by the app after `styles.css`
+
+### Fixed
+
+- `BaseTable`: columns can be sorted with the keyboard and the headings report their direction with `aria-sort`
+- `BaseTable`: page number and loading state are text instead of buttons without a function
+
+### Changed
+
+- Styles: more contrast for secondary and muted text, no text below 12px, system fonts instead of fonts that were never loaded, no endless animations with `prefers-reduced-motion`
+
 ## [2.0.1] - 2026-12-19
 
 ### Added

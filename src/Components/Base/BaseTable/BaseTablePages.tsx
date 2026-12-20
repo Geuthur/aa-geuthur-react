@@ -1,9 +1,6 @@
 // Third Party
 import type { RowData, Table as TanStackTable } from "@tanstack/react-table";
-import {
-  Button,
-  ButtonGroup,
-} from "react-bootstrap";
+import { Button } from "react-bootstrap";
 import { useTranslation } from "react-i18next";
 
 // AA Geuthur React
@@ -31,42 +28,40 @@ const BasePages = <TData extends RowData,>({
   const { t } = useTranslation(I18N_NAMESPACE);
   const pageCount = Math.max(1, table.getPageCount());
 
+  const loadedText = t("Data Loaded: {{date}}", { date: formatDate(new Date().toISOString()) });
+
   return (
-    <div>
-      <ButtonGroup size="sm" className="z-0">
+    <div className="d-flex align-items-center gap-3">
+      <span className="d-inline-flex align-items-center gap-2">
         {showPageNumber && (
-          <Button size="sm" variant="primary">
+          <span>
             {t("Page {{page}} of {{total}}", {
               page: table.atoms.pagination.get().pageIndex + 1,
               total: pageCount,
             })}
-          </Button>
+          </span>
         )}
         {isFetching ? (
           renderTooltip(
             t("Refreshing Data"),
-            <Button size="sm" variant="primary">
-              <i className="fas fa-sync fa-spin"></i>
-            </Button>
+            <i className="fas fa-sync fa-spin" role="img" aria-label={t("Refreshing Data")}></i>
           )
         ) : (
           renderTooltip(
-            t("Data Loaded: {{date}}", { date: formatDate(new Date().toISOString()) }),
-            <Button size="sm" variant="primary">
-              <i className="far fa-check-circle"></i>
-            </Button>
+            loadedText,
+            <i className="far fa-check-circle" role="img" aria-label={loadedText}></i>
           )
         )}
-        {showExport && (
-          <Button
-            size="sm"
-            variant="primary"
-            onClick={() => exportToCSV(table, fileName ?? "ExportedData.csv")}
-          >
-            {t("Export Table to CSV")}
-          </Button>
-        )}
-      </ButtonGroup>
+      </span>
+      {showExport && (
+        <Button
+          size="sm"
+          variant="primary"
+          onClick={() => exportToCSV(table, fileName ?? "ExportedData.csv")}
+        >
+          {t("Export Table to CSV")}
+        </Button>
+      )}
     </div>
   );
 };

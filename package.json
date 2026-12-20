@@ -29,12 +29,14 @@
       "import": "./dist/index.js"
     },
     "./styles.css": "./dist/aa-geuthur-react.css",
+    "./buttons.css": "./src/Styles/buttons.css",
     "./eslint-rules/import-headings": "./eslint-rules/import-headings.js",
     "./i18n/*": "./i18n/*",
     "./package.json": "./package.json"
   },
   "files": [
     "dist",
+    "src/Styles/buttons.css",
     "i18n",
     "eslint-rules/import-headings.js"
   ],

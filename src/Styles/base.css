@@ -62,7 +62,7 @@
 .aa-nav-danger {
     color: rgb(239 68 68) !important;
     font-weight: 600;
-    transition: all 0.2s ease-in-out;
+    transition: color 0.2s ease-in-out, text-shadow 0.2s ease-in-out;
 }
 
 .aa-nav-danger:hover {
@@ -78,4 +78,15 @@
 .aa-tooltip.tooltip {
     position: fixed !important;
     z-index: 9999 !important;
+}
+
+/* ═══ Reduced motion ════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+    .aa-shake,
+    .aa-menu-badge-pulse,
+    .aa-status-dot-busy,
+    .aa-status-ping {
+        animation: none !important;
+    }
 }

@@ -31,7 +31,7 @@
     background-color: var(--aa-color-body-dark);
     color: var(--aa-text-secondary);
     font-family: var(--font-hud);
-    font-size: 11px;
+    font-size: var(--aa-font-size);
     letter-spacing: .05em;
     text-transform: uppercase;
 }
@@ -54,6 +54,27 @@
 
 .aa-table-sortable:hover {
     color: var(--aa-text-emerald-light);
+}
+
+/* Inside a sortable heading, so that the column can be sorted with the keyboard. */
+.aa-table-sort-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    text-transform: inherit;
+}
+
+.aa-table-sort-button:focus-visible {
+    outline: 2px solid var(--aa-blue-focus);
+    outline-offset: 2px;
+    border-radius: 2px;
 }
 
 .aa-table-sort-icon {
@@ -149,7 +170,7 @@
 
 .aa-table-page-number {
     color: var(--aa-text-tertiary);
-    font-size: 11px;
+    font-size: var(--aa-font-size);
 }
 
 /* ═══ TABLE (LIGHT / MODAL VARIANT) ═════════════════════════════════════════ */
@@ -231,7 +252,7 @@
 .aa-table-filter-input.form-control {
     padding: 4px 24px 4px 8px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--aa-font-size);
     line-height: 1.4;
     color: var(--aa-text-primary);
     background-color: var(--aa-color-body);
@@ -278,7 +299,7 @@
     box-shadow: var(--aa-shadow);
     padding: 4px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--aa-font-size);
     z-index: 1050;
 }
 
@@ -286,7 +307,7 @@
     color: var(--aa-text-secondary);
     border-radius: 4px;
     padding: 4px 8px;
-    font-size: 11px;
+    font-size: var(--aa-font-size);
     cursor: pointer;
     transition: background-color 100ms ease, color 100ms ease;
 }
@@ -313,6 +334,6 @@
     border-radius: 6px;
     box-shadow: var(--aa-shadow);
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--aa-font-size);
     z-index: 1050;
 }
