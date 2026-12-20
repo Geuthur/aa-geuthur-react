@@ -21,7 +21,8 @@
     transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
-.aa-react .btn-sm {
+.aa-react .btn-sm,
+.aa-react .btn-group-sm > .btn {
     padding: 4px 10px;
     font-size: var(--aa-font-size-xs);
 }

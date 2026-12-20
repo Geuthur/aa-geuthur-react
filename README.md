@@ -92,7 +92,7 @@ import "aa-geuthur-react/styles.css";
 import "@/Styles/index.css";
 ```
 
-The button styles are a separate stylesheet, because not every app uses them. Import it after `styles.css`. It styles `.btn-primary`, `.btn-secondary`, `.btn-success`, `.btn-warning` and `.btn-danger` inside `.aa-react`:
+The button styles are a separate stylesheet, because not every app uses them. Import it after `styles.css`. Inside `.aa-react` it sets the shape of every `.btn` and the colors of `.btn-primary`, `.btn-secondary`, `.btn-success`, `.btn-warning` and `.btn-danger`:
 
 ```ts
 import "aa-geuthur-react/styles.css";
