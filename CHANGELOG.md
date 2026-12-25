@@ -13,6 +13,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Changed
+
+- [CHANGE] The translation scanner strips TypeScript with Vite; the unmaintained `i18next-scanner-typescript` is removed
+
 ## [2.1.0] - 2026-12-20
 
 ### Added
